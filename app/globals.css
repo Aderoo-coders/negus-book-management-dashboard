@@ -2,48 +2,48 @@
 @plugin "tailwindcss-animate";
 
 :root {
-  --background: 240 10% 3.9%;
-  --foreground: 0 0% 98%;
-  --card: 240 10% 3.9%;
-  --card-foreground: 0 0% 98%;
-  --popover: 240 10% 3.9%;
-  --popover-foreground: 0 0% 98%;
-  --primary: 263.4 70% 50.4%;
-  --primary-foreground: 210 20% 98%;
-  --secondary: 240 3.7% 15.9%;
-  --secondary-foreground: 0 0% 98%;
-  --muted: 240 3.7% 15.9%;
-  --muted-foreground: 240 5% 64.9%;
-  --accent: 240 3.7% 15.9%;
-  --accent-foreground: 0 0% 98%;
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 240 3.7% 15.9%;
-  --input: 240 3.7% 15.9%;
-  --ring: 263.4 70% 50.4%;
-  --radius: 0.5rem;
+  --background: 35 30% 96%;
+  --foreground: 15 40% 12%;
+  --card: 35 30% 98%;
+  --card-foreground: 15 40% 12%;
+  --popover: 35 30% 98%;
+  --popover-foreground: 15 40% 12%;
+  --primary: 15 50% 30%;
+  --primary-foreground: 35 30% 98%;
+  --secondary: 35 20% 90%;
+  --secondary-foreground: 15 40% 15%;
+  --muted: 35 20% 92%;
+  --muted-foreground: 15 15% 45%;
+  --accent: 150 100% 10%;
+  --accent-foreground: 35 30% 98%;
+  --destructive: 0 70% 40%;
+  --destructive-foreground: 35 30% 98%;
+  --border: 35 15% 85%;
+  --input: 35 15% 85%;
+  --ring: 15 50% 30%;
+  --radius: 1rem;
 }
 
-.light {
-  --background: 0 0% 100%;
-  --foreground: 240 10% 3.9%;
-  --card: 0 0% 100%;
-  --card-foreground: 240 10% 3.9%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 240 10% 3.9%;
-  --primary: 262.1 83.3% 57.8%;
-  --primary-foreground: 210 20% 98%;
-  --secondary: 240 4.8% 95.9%;
-  --secondary-foreground: 240 5.9% 10%;
-  --muted: 240 4.8% 95.9%;
-  --muted-foreground: 240 3.8% 46.1%;
-  --accent: 240 4.8% 95.9%;
-  --accent-foreground: 240 5.9% 10%;
-  --destructive: 0 84.2% 60.2%;
+.dark {
+  --background: 15 40% 8%;
+  --foreground: 35 30% 96%;
+  --card: 15 40% 10%;
+  --card-foreground: 35 30% 96%;
+  --popover: 15 40% 10%;
+  --popover-foreground: 35 30% 96%;
+  --primary: 15 50% 45%;
+  --primary-foreground: 35 30% 98%;
+  --secondary: 15 25% 15%;
+  --secondary-foreground: 35 30% 96%;
+  --muted: 15 25% 18%;
+  --muted-foreground: 35 10% 70%;
+  --accent: 15 30% 20%;
+  --accent-foreground: 35 30% 96%;
+  --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 0 0% 98%;
-  --border: 240 5.9% 90%;
-  --input: 240 5.9% 90%;
-  --ring: 262.1 83.3% 57.8%;
+  --border: 15 25% 20%;
+  --input: 15 25% 20%;
+  --ring: 15 50% 45%;
 }
 
 @theme inline {
@@ -66,7 +66,7 @@
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
-  
+
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: calc(var(--radius));
   --radius-lg: calc(var(--radius) + 2px);
@@ -79,6 +79,24 @@ body {
 
 @layer utilities {
   .glass {
-    @apply bg-black/40 backdrop-blur-md border border-white/10 shadow-xl;
+    @apply bg-white/20 backdrop-blur-md border border-primary/5 shadow-xl;
   }
+}
+
+/* Global button hover effect for forest green */
+button:hover,
+.button-hover:hover {
+  transition: all 0.3s ease;
+}
+
+/* Ensure secondary/ghost/outline buttons use dark green hover */
+.hover-forest:hover {
+  background-color: hsl(150 100% 5% / 0.1) !important;
+  color: hsl(150 100% 10%) !important;
+}
+
+/* Specific navigation active state */
+.nav-active {
+  background-color: hsl(150 100% 5% / 0.1);
+  color: hsl(150 100% 10%);
 }

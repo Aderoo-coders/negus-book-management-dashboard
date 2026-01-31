@@ -1,4 +1,4 @@
-import { pgTable, uuid, text, integer, timestamp, pgEnum, primaryKey } from 'drizzle-orm/pg-core';
+import { pgTable, uuid, text, integer, timestamp, pgEnum, primaryKey, boolean } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
 
 export const bookStatusEnum = pgEnum('status', ['unread', 'reading', 'completed']);
@@ -74,6 +74,7 @@ export const books = pgTable('books', {
     pages: integer('pages'),
     rating: integer('rating'),
     status: bookStatusEnum('status').default('unread').notNull(),
+    isFavorite: boolean('is_favorite').default(false).notNull(),
     createdAt: timestamp('created_at').defaultNow().notNull(),
     updatedAt: timestamp('updated_at').defaultNow().notNull(),
     deletedAt: timestamp('deleted_at'),
@@ -87,9 +88,32 @@ export const readingLogs = pgTable('reading_logs', {
     progressPercent: integer('progress_percent').default(0),
 });
 
+export const messages = pgTable('messages', {
+    id: uuid('id').defaultRandom().primaryKey(),
+    senderId: uuid('sender_id').references(() => users.id, { onDelete: 'cascade' }).notNull(),
+    receiverId: uuid('receiver_id').references(() => users.id, { onDelete: 'cascade' }).notNull(),
+    content: text('content').notNull(),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+});
+
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
     books: many(books),
+    sentMessages: many(messages, { relationName: 'sentMessages' }),
+    receivedMessages: many(messages, { relationName: 'receivedMessages' }),
+}));
+
+export const messagesRelations = relations(messages, ({ one }) => ({
+    sender: one(users, {
+        fields: [messages.senderId],
+        references: [users.id],
+        relationName: 'sentMessages',
+    }),
+    receiver: one(users, {
+        fields: [messages.receiverId],
+        references: [users.id],
+        relationName: 'receivedMessages',
+    }),
 }));
 
 export const categoriesRelations = relations(categories, ({ one, many }) => ({

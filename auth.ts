@@ -37,9 +37,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             clientId: process.env.AUTH_GOOGLE_ID,
             clientSecret: process.env.AUTH_GOOGLE_SECRET,
             allowDangerousEmailAccountLinking: true,
-            httpOptions: {
-                timeout: 30000, // 30 seconds timeout
-            },
         }),
         Credentials({
             async authorize(credentials) {
