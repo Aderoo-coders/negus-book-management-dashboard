@@ -34,7 +34,7 @@ export default function NewBookPage() {
     });
 
     const createCategory = trpc.categories.create.useMutation({
-        onSuccess: (data) => {
+        onSuccess: (data: any) => {
             setCategoryId(data[0].id);
             utils.categories.getAll.invalidate();
             setNewCategory("");
@@ -290,7 +290,7 @@ export default function NewBookPage() {
                                     ) : (
                                         <Save className="mr-2 h-4 w-4" />
                                     )}
-                                    {createBook.isPending ? "Creating..." : "Save Book"}
+                                    {createBook.isPending ? "Creating..." : "Create Book"}
                                 </Button>
                             </div>
                         </form>

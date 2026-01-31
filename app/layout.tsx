@@ -14,6 +14,7 @@ import { NextSSRPlugin } from "@uploadthing/react/next-ssr-plugin";
 import { extractRouterConfig } from "uploadthing/server";
 
 import { ourFileRouter } from "@/app/api/uploadthing/core";
+import { AuthProvider } from "@/components/providers/session-provider";
 
 export default function RootLayout({
   children,
@@ -30,9 +31,11 @@ export default function RootLayout({
            */
           routerConfig={extractRouterConfig(ourFileRouter)}
         />
-        <TRPCProvider>
-          {children}
-        </TRPCProvider>
+        <AuthProvider>
+          <TRPCProvider>
+            {children}
+          </TRPCProvider>
+        </AuthProvider>
       </body>
     </html>
   );
